@@ -6,11 +6,24 @@ export default {
   theme: {
     extend: {
       borderRadius: {
-        lg: ".5625rem", /* 9px */
-        md: ".375rem", /* 6px */
-        sm: ".1875rem", /* 3px */
+        lg: ".75rem",
+        md: ".5rem",
+        sm: ".25rem",
+        xl: "1rem",
+        "2xl": "1.5rem",
+        "3xl": "1.5rem",
       },
       colors: {
+        neon: {
+          blue: "hsl(var(--neon-blue) / <alpha-value>)",
+          purple: "hsl(var(--neon-purple) / <alpha-value>)",
+          green: "hsl(var(--neon-green) / <alpha-value>)",
+        },
+        glass: {
+          100: "rgba(255, 255, 255, 0.05)",
+          200: "rgba(255, 255, 255, 0.1)",
+          300: "rgba(255, 255, 255, 0.15)",
+        },
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",
@@ -86,6 +99,7 @@ export default {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
         mono: ["var(--font-mono)"],
+        display: ["Space Grotesk", "var(--font-sans)"],
       },
       keyframes: {
         "accordion-down": {
@@ -96,10 +110,20 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "float": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-20px)" },
+        },
+        "pulse-slow": {
+          "0%, 100%": { opacity: "0.3" },
+          "50%": { opacity: "0.5" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "float": "float 6s ease-in-out infinite",
+        "pulse-slow": "pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
       },
     },
   },
