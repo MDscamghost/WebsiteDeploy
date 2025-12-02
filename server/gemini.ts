@@ -9,11 +9,12 @@ import { GEMINI_MODEL_STANDARD, GEMINI_MODEL_THINKING } from "@shared/schema";
 let aiInstance: GoogleGenAI | null = null;
 
 function getAI(): GoogleGenAI | null {
-  if (!process.env.GEMINI_API_KEY) {
+  const apiKey = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+  if (!apiKey) {
     return null;
   }
   if (!aiInstance) {
-    aiInstance = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    aiInstance = new GoogleGenAI({ apiKey });
   }
   return aiInstance;
 }
